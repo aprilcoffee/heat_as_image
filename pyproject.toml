@@ -1,0 +1,27 @@
+[project]
+name = "heat-as-image"
+version = "2.0.0"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "torch",
+    "torchaudio",
+    "diffusers<0.36",  # newer versions need a newer transformers than parler-tts allows
+    "accelerate",
+    "opencv-python",
+    "pygame-ce",
+    "sounddevice",
+    "parler-tts",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+torchaudio = { index = "pytorch" }
+parler-tts = { git = "https://github.com/huggingface/parler-tts" }
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
